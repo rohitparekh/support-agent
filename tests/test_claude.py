@@ -5,7 +5,7 @@ import unittest
 
 try:
     import anthropic
-    import httpx
+    import httpx2
 except ImportError:
     anthropic = None
 
@@ -27,13 +27,13 @@ class ClaudeTests(unittest.TestCase):
         def handle(request):
             sent.append(json.loads(request.content))
             content, stop = replies[len(sent) - 1]
-            return httpx.Response(200, json={
+            return httpx2.Response(200, json={
                 "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
                 "content": content, "stop_reason": stop, "stop_sequence": None,
                 "usage": {"input_tokens": 10, "output_tokens": 5},
             })
 
-        client = anthropic.Anthropic(api_key="test", http_client=httpx.Client(transport=httpx.MockTransport(handle)))
+        client = anthropic.Anthropic(api_key="test", http_client=httpx2.Client(transport=httpx2.MockTransport(handle)))
         reply = Agent(Claude(client), VARIANTS["standard"]).ask("Where is Omar's order?")
 
         self.assertEqual(reply.text, "It is delayed.")
