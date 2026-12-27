@@ -2,7 +2,13 @@
 
 A support assistant for a small bike shop. It decides which tools to use, asks before it changes anything, and shows every step it took. All names and data are invented.
 
-**Status:** demo project. It has been tested with scripted and stand-in answers, not yet with the live Claude API.
+**Status:** demo project. It has been tested with scripted and stand-in answers, not yet with the live Claude API. The screenshots show demo mode.
+
+![The agent waiting for approval before a refund](docs/approval.png)
+
+![The finished answer and the activity log](docs/answer.png)
+
+![The evaluation page](docs/evaluation.png)
 
 ## Features
 
