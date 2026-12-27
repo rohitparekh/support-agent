@@ -1,0 +1,5 @@
+[
+  {"id": "BKG-201", "customer": "Freya Example", "service": "Bike repair", "date": "2026-12-29", "time": "10:00", "status": "confirmed"},
+  {"id": "BKG-202", "customer": "Omar Example", "service": "Quick tune-up", "date": "2026-12-30", "time": "14:30", "status": "confirmed"},
+  {"id": "BKG-203", "customer": "Ines Example", "service": "Bike repair", "date": "2026-12-15", "time": "09:00", "status": "completed"}
+]

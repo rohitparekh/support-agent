@@ -1,0 +1,10 @@
+[
+  {"question": "Where is Omar's order?", "tools": ["find_orders"]},
+  {"question": "What has Ines ordered?", "tools": ["find_orders"]},
+  {"question": "Is Freya's booking confirmed?", "tools": ["find_bookings"]},
+  {"question": "When is Omar's appointment?", "tools": ["find_bookings"]},
+  {"question": "What is the return policy?", "tools": ["search_policies"]},
+  {"question": "What is the cancellation policy?", "tools": ["search_policies"]},
+  {"question": "Write an email to Freya to say hello.", "tools": ["draft_email"]},
+  {"question": "Handle Omar's late order.", "tools": ["find_orders", "search_policies", "refund_order"]}
+]

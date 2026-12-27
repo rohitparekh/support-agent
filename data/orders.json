@@ -1,0 +1,6 @@
+[
+  {"id": "ORD-1001", "customer": "Ines Example", "item": "Bike lights", "total": 35.0, "status": "delivered", "ordered_on": "2026-12-02", "refunded": false},
+  {"id": "ORD-1002", "customer": "Omar Example", "item": "Winter tyres", "total": 90.0, "status": "delayed", "ordered_on": "2026-12-10", "refunded": false},
+  {"id": "ORD-1003", "customer": "Freya Example", "item": "Child seat", "total": 120.0, "status": "shipped", "ordered_on": "2026-12-18", "refunded": false},
+  {"id": "ORD-1004", "customer": "Ines Example", "item": "Repair kit", "total": 18.5, "status": "processing", "ordered_on": "2026-12-22", "refunded": false}
+]

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskhand: support assistant</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <strong class="brand">Deskhand</strong>
+    <nav aria-label="Views">
+      <button data-view="chat" aria-current="page">Assistant</button>
+      <button data-view="evaluation">Evaluation</button>
+    </nav>
+    <button id="reset" class="quiet">New conversation</button>
+  </header>
+  <p id="demo" class="banner" hidden>Demo mode: answers come from fixed rules, not from AI.</p>
+
+  <main id="chat" class="chat">
+    <section aria-label="Conversation" class="conversation">
+      <div id="messages" aria-live="polite"></div>
+      <div id="approval" class="approval" hidden>
+        <h2>Waiting for your approval</h2>
+        <ul id="actions"></ul>
+        <button id="approve">Approve</button>
+        <button id="reject" class="quiet">Reject</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div id="examples" class="examples">
+        <button class="quiet">Handle Omar's late order.</button>
+        <button class="quiet">Is Freya's booking confirmed?</button>
+        <button class="quiet">What is the return policy?</button>
+      </div>
+      <form id="ask">
+        <label for="question">Your question</label>
+        <input id="question" maxlength="1000" autocomplete="off" required>
+        <button id="send">Send</button>
+      </form>
+    </section>
+    <aside aria-label="Activity log">
+      <h2>What the agent did</h2>
+      <ol id="log"></ol>
+    </aside>
+  </main>
+
+  <main id="evaluation" hidden>
+    <div class="title-row">
+      <h1>Evaluation</h1>
+      <button id="run">Run test questions</button>
+    </div>
+    <p>Each question has an expected set of tools. A run passes when the agent uses exactly those.</p>
+    <div id="report"></div>
+  </main>
+</body>
+</html>
