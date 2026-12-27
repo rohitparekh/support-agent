@@ -33,6 +33,13 @@ class AgentTests(unittest.TestCase):
         assistant.decide(True)
         self.assertTrue(assistant.toolbox.store.order("ORD-1002")["refunded"])
 
+    def test_the_log_keeps_what_was_true_at_the_time(self):
+        assistant = agent()
+        assistant.ask("Handle Omar's late order.")
+        assistant.decide(True)
+        found = next(e for e in assistant.log.entries if e.get("tool") == "find_orders")
+        self.assertFalse(found["output"][0]["refunded"])
+
     def test_rejecting_changes_nothing(self):
         assistant = agent()
         assistant.ask("Handle Omar's late order.")
